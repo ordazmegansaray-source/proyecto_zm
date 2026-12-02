@@ -1,0 +1,156 @@
+/* =========================
+   PANEL DE CONTROL
+========================= */
+
+.dashboard-container {
+    width: 100%;
+}
+
+/* Título del menú */
+
+.section-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Grid */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Tarjetas */
+
+.menu-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.menu-card h4 {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.menu-card p {
+    color: #6c757d;
+    min-height: 48px;
+}
+
+/* Iconos */
+
+.menu-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.icon-blue {
+    background-color: #e7f1ff;
+    color: #0d6efd;
+}
+
+.icon-green {
+    background-color: #e8f8ef;
+    color: #198754;
+}
+
+.icon-orange {
+    background-color: #fff3df;
+    color: #fd7e14;
+}
+
+.icon-red {
+    background-color: #fde8e8;
+    color: #dc3545;
+}
+
+/* Botones deshabilitados */
+
+.menu-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Cerrar sesión */
+
+.logout-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 35px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+    }
+
+    .welcome-card {
+        padding: 22px;
+    }
+
+}
+
+/* =========================
+   REGISTRO DE USUARIOS
+========================= */
+
+#id_username,
+#id_email,
+#id_password1,
+#id_password2 {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    margin-top: 5px;
+}
+
+#id_username:focus,
+#id_email:focus,
+#id_password1:focus,
+#id_password2:focus {
+    outline: none;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.helptext {
+    display: block;
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+.helptext ul {
+    padding-left: 20px;
+    margin-top: 5px;
+}
+
+.errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    padding-left: 20px;
+}

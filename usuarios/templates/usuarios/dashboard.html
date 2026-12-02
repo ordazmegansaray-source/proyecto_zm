@@ -1,0 +1,91 @@
+
+{% extends 'usuarios/base.html' %}
+
+{% block title %}Panel de control{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+
+    <!-- Menú de opciones -->
+    <h3 class="section-title">Menú principal</h3>
+
+    <div class="dashboard-grid">
+
+        <!-- Registrar usuarios -->
+        <div class="menu-card">
+            <div class="menu-icon icon-blue">
+                <i class="bi bi-person-plus"></i>
+            </div>
+
+            <h4>Registrar usuarios</h4>
+
+            <p>
+                Crear nuevas cuentas de usuario en el sistema.
+            </p>
+
+            <a href="{% url 'registrar_usuario' %}" class="btn btn-primary">
+                Registrar usuario
+            </a>
+        </div>
+
+        <!-- Consultar usuarios -->
+        <div class="menu-card">
+            <div class="menu-icon icon-green">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <h4>Consultar usuarios</h4>
+
+            <p>
+                Visualizar los usuarios registrados en el sistema.
+                <a href="{% url 'registrar_usuario' %}" class="btn btn-primary">
+    Registrar usuario
+</a>
+            </p>
+
+            <a href="{% url 'consultar_usuarios' %}" class="btn btn-success">
+                Consultar usuarios
+            </a>
+        </div>
+
+        <!-- Editar usuarios -->
+        <a href="{% url 'listar_usuarios' %}" class="btn btn-warning">
+    Administrar usuarios
+</a>
+
+            <h4>Editar / Eliminar usuarios</h4>
+
+            <p>
+                Modificar la información o eliminar informción de los usuarios.
+            </p>
+
+            <a href="{% url 'listar_usuarios' %}" class="btn btn-warning">
+                Administrar usuarios
+            </a>
+        </div>
+
+    
+    </div>
+
+    <!-- Cerrar sesión -->
+    <div class="logout-section">
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-box-arrow-right"></i>
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+

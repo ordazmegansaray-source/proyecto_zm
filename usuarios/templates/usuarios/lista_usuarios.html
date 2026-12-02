@@ -1,0 +1,139 @@
+
+{% extends 'usuarios/base.html' %}
+
+{% block title %}Usuarios registrados{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+        <div>
+            <h1 class="fw-bold">Usuarios registrados</h1>
+
+            <p class="text-muted">
+                Consulta y administra los usuarios del sistema.
+            </p>
+        </div>
+
+        <a href="{% url 'dashboard' %}"
+           class="btn btn-outline-secondary">
+            Regresar al CPANEL
+        </a>
+
+    </div>
+
+    <!-- Búsqueda -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form method="GET" class="row g-2">
+
+                <div class="col-md-9">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Buscar por nombre de usuario..."
+                        value="{{ busqueda }}">
+
+                </div>
+
+                <div class="col-md-3 d-grid">
+
+                    <button type="submit" class="btn btn-primary">
+                        Buscar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Correo electrónico</th>
+                            <th>Acción</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for usuario in usuarios %}
+
+                        <tr>
+
+                            <td>{{ usuario.id }}</td>
+
+                            <td>
+                                <strong>{{ usuario.username }}</strong>
+                            </td>
+
+                            <td>{{ usuario.email|default:"Sin correo" }}</td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'editar_usuario' usuario.id %}"
+                                    class="btn btn-sm btn-warning">
+
+                                    Editar
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="4" class="text-center py-4">
+
+                                No se encontraron usuarios.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Total de registros -->
+            <div class="text-muted small mt-3">
+                Usuarios encontrados: {{ usuarios.count }}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
